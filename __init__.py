@@ -449,7 +449,7 @@ def export(path='', use_pose=False):
         notes.append(f"The color of {name} comes from nodes a GLB cannot hold. Bake it to an image texture.")
     facts = [size, contents]
     if not any('tint' in o.name.lower() for o in meshes):
-        facts.append("No object has Tint in its name, so the player's color will not show on this character.")
+        facts.append("No object has Tint in its name, so the player's color tints the whole character.")
     missing = [b for b in BONES if b not in names and not re.search(r'Hand.+\d', b)]
     if missing:
         facts.append("Bones not in this rig: " + ", ".join(missing))

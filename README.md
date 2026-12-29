@@ -1,62 +1,46 @@
 # SurfsUp Characters
 
 A Blender add-on that rigs, checks and exports player characters for [SurfsUp](https://store.steampowered.com/app/3454830/SurfsUp/).
-The full guide with pictures is at [surfsup.website/workshop/characters](https://surfsup.website/workshop/characters).
+See the [full guide with pictures](https://surfsup.website/workshop/characters).
 
 ## Install
 
-1. Download `surfsup_characters.zip` from the [latest release](https://github.com/SurfsUpGame/SurfsUpCharacters/releases/latest).
-2. Drag it into Blender, or use Edit > Preferences > Add-ons > Install from Disk.
-
 Needs Blender 4.2 or newer.
+Download `surfsup_characters.zip` from the [latest release](https://github.com/SurfsUpGame/SurfsUpCharacters/releases/latest) and drag it into Blender.
 Everything is in the SurfsUp tab of the 3D viewport sidebar (press N).
 
-## Rig a model
+## Use
 
-1. Select every part of your model and press Place Markers.
-   With nothing selected, it uses every mesh in the scene.
-   The model must stand up and face the front view (numpad 1), in a T-pose or an A-pose.
-2. In the front view, drag each marker onto its joint: head, shoulders, elbows, wrists, hips, knees and ankles.
-   The right side follows the left while Mirror is on, and the depth is found for you.
-3. Press Build Rig.
-   This makes the armature, skins the model to it, raises A-pose arms to a T-pose and stands the model at height 0.
+1. Stand the model up in a T-pose or A-pose, facing the front view (numpad 1).
+2. Select all of its parts and press **Place Markers**.
+3. Drag each marker onto its joint, then press **Build Rig**.
+4. Press **Check** and fix anything it lists.
+5. Press **Export**.
+6. In SurfsUp, open Workshop, then My Characters, and press Refresh.
 
-The hands move as one piece.
-For moving fingers, press Add Full Rig instead, fit its bones in Edit Mode, then select the model and the armature and use Ctrl+P, With Automatic Weights.
+If the model is already rigged with Mixamo, Unreal, Quaternius or KayKit bone names, skip to step 4, and press **T-Pose Arms** first if the arms are not level.
 
-A model that is already rigged can skip all of this when its bones use Mixamo, Unreal, Quaternius or KayKit names.
-If its arms are not level, press T-Pose Arms.
-
-## Export
-
-1. Press Check to test the model against every limit in the game.
-2. Press Export.
-   The file goes to the game's Models folder when SurfsUp is on the same computer.
-3. In SurfsUp, open Workshop, then My Characters, and press Refresh.
+For moving fingers, use **Add Full Rig** instead of markers, fit its bones in Edit Mode, then parent the model to it with Ctrl+P, With Automatic Weights.
 
 ## Limits
 
 - 20 MB, 60000 triangles, 8 materials and 24 textures.
-- Textures over 1024 pixels are made smaller on export, because the game shows them at 1024.
-- 0.3 to 3.2 meters tall including wings and hats, with the hips no higher than 1.3 meters.
-- No more than 1.5 meters from the center in any direction.
+- Textures over 1024 pixels are shrunk on export.
+- 0.3 to 3.2 meters tall, hips no higher than 1.3 meters, and no more than 1.5 meters from the center in any direction.
+- Shape keys do not move in the game, and extra bones such as hair and tails follow the nearest body bone.
 
-## Rules
+The player's color tints the whole character.
+To tint only some parts, put Tint in the names of those objects.
 
-- Put Tint in an object's name to let the player's color tint it. Objects without it keep their own colors.
-- Extra bones such as hair, tails and capes give their weights to the nearest bone the game has.
-- Shape keys are saved as they look now, they do not move in the game.
-- Only upload models and textures that you have the right to share. Mixamo characters may not be shared as model files.
+Only upload models and textures that you have the right to share.
+Mixamo characters may not be shared as model files.
 
 ## Build
 
-`./build.sh` runs the tests and puts the add-on and the template file in `dist/`.
+`./build.sh` runs the tests and writes the add-on and template to `dist/`.
 Set `BLENDER` to use another Blender.
 
-To release, raise `version` in `blender_manifest.toml`, then push a tag with the same number, such as `v1.0.0`.
-A GitHub Action builds it and attaches both files to the release.
-
-The limits at the top of `__init__.py` are the ones in the game's `Scripts/workshop_model.gd`.
+To release, raise `version` in `blender_manifest.toml` and push a matching tag, such as `v1.0.0`.
 
 ## License
 
