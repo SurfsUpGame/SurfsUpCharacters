@@ -2,7 +2,7 @@ schema_version = "1.0.0"
 
 id = "surfsup_characters"
 name = "SurfsUp Characters"
-version = "1.0.0"
+version = "1.0.1"
 tagline = "Rig, check and export characters for the SurfsUp Workshop"
 maintainer = "bearlikelion (Mark)"
 
