@@ -1,0 +1,33 @@
+schema_version = "1.0.0"
+
+id = "surfsup_characters"
+name = "SurfsUp Characters"
+version = "1.0.0"
+tagline = "Rig, check and export characters for the SurfsUp Workshop"
+maintainer = "bearlikelion (Mark)"
+
+type = "add-on"
+
+website = "https://surfsup.website/workshop/characters"
+
+tags = ["Rigging", "Import-Export", "Game Engine"]
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:MIT"]
+copyright = ["2026 bearlikelion"]
+
+[permissions]
+files = "Save the character as a GLB"
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "/.*",
+  "/dist/",
+  "/docs/",
+  "/tests.py",
+  "/build.sh",
+  "/build_template.py",
+  "/README.md",
+]
